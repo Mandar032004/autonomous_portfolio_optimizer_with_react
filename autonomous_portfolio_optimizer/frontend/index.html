@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Autonomous Portfolio Optimizer</title>
+</head>
+<body>
+    <h1>Autonomous Portfolio Optimizer</h1>
+    <button onclick="train()">Train Model</button>
+    <button onclick="predict()">Get Action</button>
+    <div id="output"></div>
+
+    <script>
+        async function train() {
+            const res = await fetch('http://127.0.0.1:8000/train');
+            const data = await res.json();
+            document.getElementById("output").innerText = JSON.stringify(data);
+        }
+
+        async function predict() {
+            const res = await fetch('http://127.0.0.1:8000/predict');
+            const data = await res.json();
+            document.getElementById("output").innerText = JSON.stringify(data);
+        }
+    </script>
+</body>
+</html>
